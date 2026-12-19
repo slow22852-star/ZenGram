@@ -48,6 +48,11 @@ android {
 
     defaultConfig.applicationId = "org.telegram.messenger"
 
+    def telegramApiId = project.findProperty("TELEGRAM_API_ID") ?: "4"
+    def telegramApiHash = project.findProperty("TELEGRAM_API_HASH") ?: "014b35b6184100b085b0d0572f9b5103"
+    defaultConfig.buildConfigField "int", "TELEGRAM_API_ID", "${telegramApiId}"
+    defaultConfig.buildConfigField "String", "TELEGRAM_API_HASH", "\\"${telegramApiHash}\\""
+
     sourceSets.main.jniLibs.srcDirs = ['./jni/']
 
     externalNativeBuild {
