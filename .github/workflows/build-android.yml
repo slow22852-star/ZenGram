@@ -39,6 +39,14 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-31" "build-tools;31.0.0" "ndk;21.4.7075529" "cmake;3.10.2.4988404"
 
+      # This repository uses Gradle 7.0.2 / AGP 7.0.3, which require JDK 11.
+      # Keep JDK 17 for Android SDK setup above, then switch to JDK 11 for Gradle.
+      - name: Set up Java 11 for Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
