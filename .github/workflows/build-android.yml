@@ -1,4 +1,5 @@
 name: ZenGram Android Build
+# Rebuild after configuring repository-specific Telegram API credentials
 
 on:
   push:
