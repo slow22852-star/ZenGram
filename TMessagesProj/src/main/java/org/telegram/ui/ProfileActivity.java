@@ -7041,7 +7041,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     textCell.setColors(Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_windowBackgroundWhiteBlackText);
                     textCell.setTag(Theme.key_windowBackgroundWhiteBlackText);
                     if (position == settingsSectionRow) {
-                        textCell.setTextAndIcon("ZenGram · настройки мода", R.drawable.msg_settings, true);
+                        textCell.setText("ZenGram · настройки мода", true);
                     } else if (position == settingsTimerRow) {
                         TLRPC.EncryptedChat encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
                         String value;
