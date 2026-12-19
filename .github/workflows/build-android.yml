@@ -51,7 +51,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build ARM64 debug APK
-        run: ./gradlew --no-daemon --stacktrace :TMessagesProj:assembleArm64Debug
+        run: ./gradlew --no-daemon --stacktrace :TMessagesProj:assembleArm64Debug -PTELEGRAM_API_ID="${{ secrets.TELEGRAM_API_ID || '4' }}" -PTELEGRAM_API_HASH="${{ secrets.TELEGRAM_API_HASH || '014b35b6184100b085b0d0572f9b5103' }}"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
